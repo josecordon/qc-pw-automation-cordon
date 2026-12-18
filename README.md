@@ -122,39 +122,22 @@ pruebas con sus productos, clientes e importes esperados. No hay seleccion
 aleatoria; cada prueba utiliza una sesion independiente. La ejecucion paralela
 local puede cambiar el orden de finalizacion. En CI se utiliza un worker.
 
-## GitHub Actions y Pull Request manual
+## Verificación antes del merge
 
-El workflow existente `.github/workflows/playwright.yml` instala dependencias
-con `npm ci`, instala Chromium con sus dependencias de sistema y ejecuta solo
-`tests/saucedemo`. El reporte HTML se sube como artefacto `playwright-report`
-durante 30 dias, tambien cuando falla una prueba, salvo que se cancele el workflow.
-El fallo del test sigue dejando el check en rojo: no se ocultan errores.
+Al abrir o reabrir un Pull Request hacia `development`, o subir nuevos commits
+a su rama de origen, GitHub Actions ejecuta [SauceDemo Tests](.github/workflows/playwright.yml).
+El workflow instala las dependencias con `npm ci` y ejecuta únicamente
+`tests/saucedemo` en Chromium. También corre al hacer push a `development`.
+Los filtros conservan la compatibilidad con `develop`, `main` y `master`.
 
-1. Confirmar y subir los cambios del workflow y este README a
-   `feature/trabajo-integrador-cordon`.
-2. En GitHub, abrir manualmente un Pull Request con **base: develop** y
-   **compare: feature/trabajo-integrador-cordon**. No seleccionar main como base
-   para esta entrega, siguiendo el manual del curso.
-3. Revisar el diff, completar la descripcion y asignar revisores segun el curso.
-4. En Checks o Actions, abrir la ejecucion **SauceDemo Tests**. Se ejecuta al abrir,
-   actualizar con nuevos commits o reabrir un PR hacia develop, main o master.
-5. Al terminar, descargar `playwright-report` desde Artifacts y descomprimirlo.
-   Abrirlo con `npx playwright show-report RUTA_A_LA_CARPETA_DESCOMPRIMIDA`.
-6. Guardar evidencia del check exitoso y del reporte para la entrega.
+1. Abrí el PR desde tu rama de trabajo con `development` como base.
+2. En **Checks**, verificá que **SauceDemo Chromium** haya pasado para el último cambio
+   antes de fusionar. Si falla, corregí el problema y subí otro commit al mismo PR.
+3. En **Actions**, abrí la ejecución y descargá **playwright-report** desde **Artifacts**.
+   Descomprimí el archivo y ejecutá `npx playwright show-report ruta/al/reporte`
+   indicando la carpeta que contiene `index.html`.
 
-El workflow también se ejecuta ante pushes a `develop`, `main` o `master`.
-Un push a la rama de trabajo sin un PR abierto no activa este workflow.
-
-La validacion local no demuestra que GitHub Actions haya corrido. La evidencia
-de CI se obtiene despues de crear el PR. Si GitHub informa conflictos o solicita
-autorizacion para ejecutar Actions, resolver esa condicion antes de validar el check.
-La aprobacion y el merge se realizan manualmente despues de revisar los resultados.
-
-## Estado de validación
-
-El 17 de diciembre de 2026 se ejecutó localmente el comando de CI con `CI=true`:
-**24 pruebas aprobadas en Chromium**, usando un worker. Este total comprende
-3 pruebas de login, 6 de inventario, 12 de carrito/checkout y 3 de redes sociales.
-
-La comprobación del check y del artefacto en GitHub Actions permanece pendiente
-de publicar el workflow actualizado y abrir el Pull Request manualmente.
+El reporte se conserva durante 30 días. Si falla una prueba, el check queda en rojo
+y el workflow intenta publicar el HTML igualmente, salvo que se cancele la ejecución.
+La regla que exige el check para integrar en `development` se configura en GitHub
+por separado del archivo YAML.

@@ -1,12 +1,16 @@
 name: SauceDemo Tests
 on:
   push:
-    branches: [ main, master, develop ]
+    branches: [ main, master, develop, development ]
   pull_request:
-    # Filtra la rama destino del PR; el manual indica integrar en develop.
-    branches: [ main, master, develop ]
+    # La rama de destino de este repositorio es development.
+    branches: [ main, master, develop, development ]
+    types: [opened, synchronize, reopened]
+permissions:
+  contents: read
 jobs:
   test:
+    name: SauceDemo Chromium
     timeout-minutes: 60
     runs-on: ubuntu-latest
     steps:
@@ -29,4 +33,5 @@ jobs:
       with:
         name: playwright-report
         path: playwright-report/
+        if-no-files-found: error
         retention-days: 30
