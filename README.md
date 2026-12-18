@@ -141,3 +141,10 @@ El reporte se conserva durante 30 días. Si falla una prueba, el check queda en 
 y el workflow intenta publicar el HTML igualmente, salvo que se cancele la ejecución.
 La regla que exige el check para integrar en `development` se configura en GitHub
 por separado del archivo YAML.
+
+### Evidencia de ejecución
+
+La [ejecución de GitHub Actions del commit `00e90ba`](https://github.com/josecordon/qc-pw-automation-cordon/actions/runs/50330026006)
+se inició por un push a `development`. Pasaron las pruebas de SauceDemo en Chromium
+y se publicó el artefacto `playwright-report`. Cada PR tiene su propio resultado
+en la pestaña **Checks**.
